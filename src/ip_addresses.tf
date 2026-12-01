@@ -17,4 +17,8 @@ resource "netbox_ip_address" "this" {
   device_interface_id = each.value.interface_key != null ? (
     netbox_device_interface.this[each.value.interface_key].id
   ) : null
+
+  virtual_machine_interface_id = each.value.virtual_interface_key != null ? (
+    netbox_interface.this[each.value.virtual_interface_key].id
+  ) : null
 }
