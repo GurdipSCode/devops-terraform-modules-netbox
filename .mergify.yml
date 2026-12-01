@@ -1,0 +1,100 @@
+# =============================================================
+# Mergify - Terraform Module Repository
+# CI/CD: Buildkite
+# Secret Detection: GitGuardian
+# Code Review: CodeRabbit
+# =============================================================
+
+merge_protections_settings:
+  auto_merge_conditions:
+    - base = main
+    - -draft
+    - label = automerge
+    - label != do-not-merge
+    - label != security-review-required
+
+queue_rules:
+
+  # -----------------------------------------------------------
+  # Security and breaking changes
+  # -----------------------------------------------------------
+
+  - name: high-risk
+    merge_method: squash
+    batch_size: 1
+    checks_timeout: 45min
+
+    queue_conditions:
+      - base = main
+      - -draft
+      - label != do-not-merge
+      - label != security-review-required
+      - or:
+          - label = security
+          - label = breaking-change
+      - or:
+          - label != breaking-change
+          - label = migration-reviewed
+      - "#approved-reviews-by >= 2"
+      - "#changes-requested-reviews-by = 0"
+      - "#review-threads-unresolved = 0"
+      - "check-success=buildkite/terraform-ci"
+      - "check-success=GitGuardian Security Checks"
+
+    merge_conditions:
+      - "check-success=buildkite/terraform-ci"
+
+  # -----------------------------------------------------------
+  # Automated dependency updates
+  # -----------------------------------------------------------
+
+  - name: dependencies
+    merge_method: squash
+    batch_size: 1
+    checks_timeout: 30min
+
+    queue_conditions:
+      - base = main
+      - -draft
+      - label != do-not-merge
+      - label != breaking-change
+      - label != security
+      - label != security-review-required
+      - or:
+          - author = renovate[bot]
+          - author = dependabot[bot]
+      - "#approved-reviews-by >= 1"
+      - "#changes-requested-reviews-by = 0"
+      - "#review-threads-unresolved = 0"
+      - "check-success=buildkite/terraform-ci"
+      - "check-success=GitGuardian Security Checks"
+
+    merge_conditions:
+      - "check-success=buildkite/terraform-ci"
+
+  # -----------------------------------------------------------
+  # Standard Terraform module changes
+  # -----------------------------------------------------------
+
+  - name: default
+    merge_method: squash
+    batch_size: 1
+    checks_timeout: 30min
+
+    queue_conditions:
+      - base = main
+      - -draft
+      - label != do-not-merge
+      - label != breaking-change
+      - label != security
+      - label != security-review-required
+      - author != renovate[bot]
+      - author != dependabot[bot]
+      - "#approved-reviews-by >= 1"
+      - "#changes-requested-reviews-by = 0"
+      - "#review-threads-unresolved = 0"
+      - "check-success=buildkite/terraform-ci"
+      - "check-success=GitGuardian Security Checks"
+
+    merge_conditions:
+      - "check-success=buildkite/terraform-ci"
