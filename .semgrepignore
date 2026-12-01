@@ -1,0 +1,61 @@
+# =============================================================
+# Terraform module - Semgrep exclusions
+# =============================================================
+
+# Git metadata
+.git/
+
+# Terraform generated files
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfplan
+**/.terraform.lock.hcl
+**/crash.log
+**/crash.*.log
+
+# OpenTofu generated files
+**/.tofu/
+
+# Build artifacts
+**/dist/
+**/build/
+**/artifacts/
+**/reports/
+**/coverage/
+**/out/
+
+# Dependency directories
+**/node_modules/
+**/vendor/
+**/.venv/
+**/__pycache__/
+
+# Tool caches
+**/.cache/
+**/.tflint.d/
+**/.terragrunt-cache/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+
+# IDE configuration
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Generated documentation
+CHANGELOG.md
+
+# Binary and archive files
+**/*.zip
+**/*.tar
+**/*.gz
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.ico
+**/*.pdf
